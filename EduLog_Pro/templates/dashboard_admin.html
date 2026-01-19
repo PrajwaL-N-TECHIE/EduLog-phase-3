@@ -1,0 +1,61 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-header"><h2>🚀 Executive Command Center</h2></div>
+
+<div class="grid-2">
+    <div class="glass-panel" style="background: linear-gradient(135deg, #6a11cb, #2575fc); text-align:center;">
+        <h3 style="margin:0;">📊 View Meeting Analytics</h3>
+        <p style="margin:5px 0 15px 0; opacity:0.8;">Logs, Attendance, Department Performance</p>
+        <a href="{{ url_for('meeting_analytics') }}" class="submit-btn" style="background:white; color:#6a11cb; display:inline-block; width:auto; padding:10px 20px;">Open Meeting Hub</a>
+    </div>
+
+    <div class="glass-panel">
+        <h3>⚡ Task Stats</h3>
+        <div style="display:flex; justify-content:space-around;">
+            <div style="text-align:center;"><h2>{{ stats.total }}</h2><small>Total Tasks</small></div>
+            <div style="text-align:center; color:#ffd700;"><h2>{{ stats.pending }}</h2><small>Pending</small></div>
+            <div style="text-align:center; color:#00e676;"><h2>{{ stats.completed }}</h2><small>Completed</small></div>
+        </div>
+    </div>
+</div>
+
+<div class="glass-panel">
+    <h3>🌍 Global Task Monitor</h3>
+    <table class="data-table">
+        <thead><tr><th>Title</th><th>Assigned By</th><th>Assigned To</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+            {% for t in tasks %}
+            <tr>
+                <td>{{ t.title }}</td>
+                <td>{{ t.assigner }}</td>
+                <td>{{ t.assignee }}</td>
+                <td>
+                    <span style="padding:4px 8px; border-radius:4px; font-size:0.8rem; background:{% if t.status=='Completed' %}#00e676{% else %}#ffd700{% endif %}; color:black;">
+                        {{ t.status }}
+                    </span>
+                </td>
+                <td>
+                    <form action="{{ url_for('delete_task', id=t.id) }}" method="POST">
+                        <button type="submit" class="btn-sm" style="background:#ff5252; color:white;" onclick="return confirm('Delete Task?');">🗑️</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}<tr><td colspan="5">No active tasks.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="glass-panel">
+    <h3>📝 Direct Task Assignment</h3>
+    <form action="{{ url_for('assign_task') }}" method="POST" style="display:flex; gap:10px;">
+        <input type="text" name="title" placeholder="Task Title..." required>
+        <select name="assignee">
+            {% for s in staff %}
+            <option value="{{ s.username }}">{{ s.full_name }} ({{ s.department }})</option>
+            {% endfor %}
+        </select>
+        <input type="date" name="deadline" required>
+        <button type="submit" class="submit-btn" style="width:150px;">Assign</button>
+    </form>
+</div>
+{% endblock %}

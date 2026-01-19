@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EduLog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; }
+        
+        .landing-container { 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            background: radial-gradient(circle at top, #7b5cd6, #53389E);
+        }
+
+        /* Logo Fade In */
+        .logo-img {
+            width: 180px;  /* Adjust size as needed */
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in forwards;
+        }
+
+        /* Typewriter Text */
+        #typewriter {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(50px, 8vw, 100px);
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 12px;
+            border-right: 4px solid rgba(255,255,255,0.9);
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            /* Cursor blink animation handled in JS/CSS */
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="landing-container">
+        <img src="{{ url_for('static', filename='EduLog_Pro\static\images\eduspine_logo .png') }}" 
+             alt="EduSpine Logo" 
+             class="logo-img">
+
+        <h1 id="typewriter"></h1>
+    </div>
+
+    <script>
+        const text = "EDULOG";
+        const speed = 200; // Typing speed in ms
+        let i = 0;
+        const typeWriterElement = document.getElementById("typewriter");
+
+        function typeWriter() {
+            if (i < text.length) {
+                typeWriterElement.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            } else {
+                // Blink cursor effect after typing matches
+                setInterval(() => {
+                    typeWriterElement.style.borderColor = 
+                        typeWriterElement.style.borderColor === 'transparent' ? 'rgba(255,255,255,0.9)' : 'transparent';
+                }, 500);
+
+                // Redirect to Login after 1.5 seconds
+                setTimeout(() => {
+                    window.location.href = "{{ url_for('login') }}";
+                }, 1500);
+            }
+        }
+        
+        // Start animation after a slight delay so logo loads first
+        setTimeout(typeWriter, 800);
+    </script>
+
+</body>
+</html>
